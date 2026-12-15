@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackout — found poems from old pages</title>
+  <meta name="description" content="A blackout poetry studio. Paste a passage, drag across words to redact them, and export a typeset found poem as a PNG.">
+  <meta name="theme-color" content="#10201a">
+  <meta property="og:title" content="Blackout — found poems from old pages">
+  <meta property="og:description" content="Paste a passage, black out what you don't need, keep what the poem is made of. Export as a PNG.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kasyou.github.io/blackout/">
+  <meta property="og:image" content="https://kasyou.github.io/blackout/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"><i></i><i></i><i class="red"></i><i></i></div>
+        <div class="brand-copy">
+          <h1>Blackout</h1>
+          <p class="tagline">Found poems from old pages</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="newBtn" type="button">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 8.2A6.4 6.4 0 1 0 16 12.6M16.6 4.2v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          New passage
+        </button>
+        <button class="btn btn-primary" id="exportBtn" type="button">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 8.5 10 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 14.5v1.2c0 .4.3.8.8.8h11.4c.4 0 .8-.3.8-.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          Export PNG
+        </button>
+      </div>
+    </header>
+
+    <main class="studio">
+      <section class="page-wrap" aria-label="Poem page">
+        <div class="page-frame">
+          <canvas id="page" width="900" height="1200" aria-label="A typeset page with words blacked out to leave a found poem"></canvas>
+        </div>
+        <p class="page-caption">
+          <span id="caption">Click or drag across words to black them out</span>
+          <span class="cap-note">Click a bar to give the word back</span>
+        </p>
+      </section>
+
+      <aside class="panel">
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Passage</span>
+            <button class="mini-btn" id="clearBtn" type="button">Clear marks</button>
+          </div>
+          <label class="sr-only" for="textInput">Passage text</label>
+          <textarea id="textInput" maxlength="1600" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="field-row">
+            <label><span>Title</span><input id="titleInput" type="text" maxlength="44" autocomplete="off"></label>
+            <label><span>Source</span><input id="sourceInput" type="text" maxlength="60" autocomplete="off"></label>
+          </div>
+          <p class="note">Paste your own words. Editing the passage clears the marks.</p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Marker</span>
+            <span class="section-note">click to redact</span>
+          </div>
+          <div class="swatches" id="swatches" role="group" aria-label="Marker color"></div>
+          <label class="control">
+            <span>Show-through</span>
+            <input id="show" type="range" min="0" max="100" value="6">
+            <output id="showVal" for="show">6</output>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-head">
+            <span class="eyebrow">Type</span>
+            <span class="section-note" id="fitNote"></span>
+          </div>
+          <div class="type-row">
+            <div class="segmented" id="fontGroup" role="group" aria-label="Body typeface">
+              <button type="button" data-font="serif" aria-pressed="true">Serif</button>
+              <button type="button" data-font="sans" aria-pressed="false">Sans</button>
+              <button type="button" data-font="mono" aria-pressed="false">Mono</button>
+            </div>
+            <div class="segmented" id="colGroup" role="group" aria-label="Columns">
+              <button type="button" data-cols="1" aria-pressed="false">1 col</button>
+              <button type="button" data-cols="2" aria-pressed="true">2 cols</button>
+            </div>
+          </div>
+          <label class="control">
+            <span>Size</span>
+            <input id="size" type="range" min="18" max="34" value="28">
+            <output id="sizeVal" for="size">28</output>
+          </label>
+        </section>
+
+        <div class="panel-foot">
+          <span>PNG 1800 × 2400</span>
+          <span class="mono" id="footWords">—</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>Made from found words · everything stays in the browser</span>
+      <a href="https://github.com/Kasyou/blackout" aria-label="Blackout on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.1.5-.3v-1.2c-2 .4-2.4-.9-2.4-.9-.3-.8-.8-1-.8-1-.7-.4 0-.4 0-.4.8 0 1.2.8 1.2.8.7 1.1 1.8.8 2.2.6.1-.5.3-.8.5-1-1.6-.2-3.3-.8-3.3-3.6 0-.8.3-1.4.8-2 0-.1-.4-1 .1-2 0 0 .6-.2 2 .8a7 7 0 0 1 3.7 0c1.4-1 2-.8 2-.8.5 1 .1 1.9.1 2 .5.6.8 1.2.8 2 0 2.8-1.7 3.4-3.3 3.6.3.2.5.7.5 1.4v2c0 .2.1.4.5.3A7.2 7.2 0 0 0 8 .8z"/></svg>
+      </a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>Blackout typesets and blackens the page in your browser. Please enable JavaScript.</noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
